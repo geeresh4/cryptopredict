@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: cryptopredict-backend
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: cd backend && gunicorn --bind 0.0.0.0:$PORT --workers 2 --threads 2 --timeout 120 app:app
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: FLASK_DEBUG
+        value: False
+      - key: ALLOWED_ORIGINS
+        value: https://your-frontend-url.onrender.com
+    healthCheckPath: /api/get-crypto-data
+
+  - type: web
+    name: cryptopredict-frontend
+    env: static
+    staticPublishPath: frontend
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+

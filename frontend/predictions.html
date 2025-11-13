@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Predictions - CryptoPredict</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="predictions-container">
+        <!-- Animated Background -->
+        <div class="crypto-background">
+            <div class="crypto-coin" style="--delay: 0s; --duration: 20s; --x: 10%;">₿</div>
+            <div class="crypto-coin" style="--delay: 2s; --duration: 25s; --x: 30%;">Ξ</div>
+            <div class="crypto-coin" style="--delay: 4s; --duration: 18s; --x: 50%;">BNB</div>
+            <div class="crypto-coin" style="--delay: 1s; --duration: 22s; --x: 70%;">XRP</div>
+            <div class="crypto-coin" style="--delay: 3s; --duration: 24s; --x: 90%;">ADA</div>
+            <div class="crypto-coin" style="--delay: 5s; --duration: 19s; --x: 20%;">SOL</div>
+            <div class="crypto-coin" style="--delay: 2.5s; --duration: 21s; --x: 60%;">DOT</div>
+            <div class="crypto-coin" style="--delay: 4.5s; --duration: 23s; --x: 80%;">DOGE</div>
+        </div>
+
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="logo">
+                <span class="logo-icon">₿</span>
+                <span class="logo-text">CryptoPredict</span>
+            </div>
+            <nav class="dashboard-nav">
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="#" class="nav-link" onclick="logout()">Logout</a>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main class="predictions-main">
+            <div class="predictions-title">
+                <h1>Live Price Predictions</h1>
+                <p>AI-powered cryptocurrency price forecasting</p>
+            </div>
+
+            <!-- Prediction Form -->
+            <div class="prediction-form-container">
+                <form id="predictionForm" class="prediction-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="prediction-coin">Select Cryptocurrency</label>
+                            <select id="prediction-coin" name="coin_id" class="coin-select" required>
+                                <option value="">Choose a coin...</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="start-date">Start Date</label>
+                            <input type="date" id="start-date" name="start_date" class="date-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="end-date">End Date</label>
+                            <input type="date" id="end-date" name="end_date" class="date-input" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="country-origin">Country Origin</label>
+                            <select id="country-origin" name="country_origin" class="country-select" required>
+                                <option value="US">United States (USD)</option>
+                                <option value="UK">United Kingdom (GBP)</option>
+                                <option value="EU">European Union (EUR)</option>
+                                <option value="IN">India (INR)</option>
+                                <option value="JP">Japan (JPY)</option>
+                                <option value="CN">China (CNY)</option>
+                                <option value="CA">Canada (CAD)</option>
+                                <option value="AU">Australia (AUD)</option>
+                                <option value="BR">Brazil (BRL)</option>
+                                <option value="MX">Mexico (MXN)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="predict-btn">
+                        <span>Generate Predictions</span>
+                        <span class="btn-icon">🔮</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Loading Indicator -->
+            <div id="loadingIndicator" class="loading-indicator" style="display: none;">
+                <div class="spinner"></div>
+                <p>Training model and generating predictions...</p>
+            </div>
+
+            <!-- Predictions Results -->
+            <div id="predictionsResults" class="predictions-results" style="display: none;">
+                <div class="results-header">
+                    <h2 id="resultsTitle">Prediction Results</h2>
+                    <button class="export-btn" onclick="exportPredictions()">Export to Document</button>
+                </div>
+                
+                <div class="prediction-summary">
+                    <div class="summary-card">
+                        <span class="summary-label">Coin</span>
+                        <span class="summary-value" id="summaryCoin">-</span>
+                    </div>
+                    <div class="summary-card">
+                        <span class="summary-label">Period</span>
+                        <span class="summary-value" id="summaryPeriod">-</span>
+                    </div>
+                    <div class="summary-card">
+                        <span class="summary-label">Total Predictions</span>
+                        <span class="summary-value" id="summaryCount">-</span>
+                    </div>
+                </div>
+
+                <div class="predictions-chart-container">
+                    <canvas id="predictionsChart"></canvas>
+                </div>
+
+                <div class="predictions-table-container">
+                    <table class="predictions-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Predicted Price (USD)</th>
+                                <th>Predicted Price (Country)</th>
+                                <th>Country Origin</th>
+                            </tr>
+                        </thead>
+                        <tbody id="predictionsTableBody">
+                            <!-- Predictions will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="predictions.js"></script>
+</body>
+</html>
+

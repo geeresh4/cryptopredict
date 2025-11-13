@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoPredict - Cryptocurrency Prediction Platform</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="home-container">
+        <!-- Animated Background -->
+        <div class="crypto-background">
+            <div class="crypto-coin" style="--delay: 0s; --duration: 20s; --x: 10%;">₿</div>
+            <div class="crypto-coin" style="--delay: 2s; --duration: 25s; --x: 30%;">Ξ</div>
+            <div class="crypto-coin" style="--delay: 4s; --duration: 18s; --x: 50%;">BNB</div>
+            <div class="crypto-coin" style="--delay: 1s; --duration: 22s; --x: 70%;">XRP</div>
+            <div class="crypto-coin" style="--delay: 3s; --duration: 24s; --x: 90%;">ADA</div>
+            <div class="crypto-coin" style="--delay: 5s; --duration: 19s; --x: 20%;">SOL</div>
+            <div class="crypto-coin" style="--delay: 2.5s; --duration: 21s; --x: 60%;">DOT</div>
+            <div class="crypto-coin" style="--delay: 4.5s; --duration: 23s; --x: 80%;">DOGE</div>
+        </div>
+
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">₿</span>
+                <span class="logo-text">CryptoPredict</span>
+            </div>
+            <nav class="nav">
+                <a href="#" class="nav-link" onclick="showLogin()">Login</a>
+                <a href="#" class="nav-link register-btn" onclick="showRegister()">Register</a>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="hero-section">
+                <h1 class="hero-title">
+                    <span class="gradient-text">Predict</span> the Future of
+                    <span class="gradient-text">Cryptocurrency</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Advanced AI-powered predictions with 90%+ accuracy. 
+                    Track, analyze, and forecast cryptocurrency prices with cutting-edge technology.
+                </p>
+                <div class="hero-stats">
+                    <div class="stat-card">
+                        <div class="stat-value">15+</div>
+                        <div class="stat-label">Cryptocurrencies</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">90%+</div>
+                        <div class="stat-label">Accuracy</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">24/7</div>
+                        <div class="stat-label">Real-time Data</div>
+                    </div>
+                </div>
+                <button class="cta-button" onclick="showLogin()">Get Started</button>
+            </div>
+
+            <!-- Crypto Details Section -->
+            <section class="crypto-details-section">
+                <h2 class="section-title">Featured Cryptocurrencies</h2>
+                <div class="crypto-grid" id="cryptoGrid">
+                    <!-- Crypto cards will be loaded here -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('registerModal')">&times;</span>
+            <div class="modal-header">
+                <h2>Create Account</h2>
+                <p>Join CryptoPredict and start predicting</p>
+            </div>
+            <form id="registerForm" class="auth-form">
+                <div class="form-group">
+                    <label for="reg-email">Email</label>
+                    <input type="email" id="reg-email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-username">Username</label>
+                    <input type="text" id="reg-username" name="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-password">Password</label>
+                    <input type="password" id="reg-password" name="password" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-country">Country Origin</label>
+                    <select id="reg-country" name="country_origin" required>
+                        <option value="">Select Country</option>
+                        <option value="US">United States</option>
+                        <option value="UK">United Kingdom</option>
+                        <option value="EU">European Union</option>
+                        <option value="IN">India</option>
+                        <option value="JP">Japan</option>
+                        <option value="CN">China</option>
+                        <option value="CA">Canada</option>
+                        <option value="AU">Australia</option>
+                        <option value="BR">Brazil</option>
+                        <option value="MX">Mexico</option>
+                    </select>
+                </div>
+                <div class="checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="reg-clear" name="clear">
+                        <span>Clear</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="reg-create" name="create" required>
+                        <span>Create</span>
+                    </label>
+                </div>
+                <button type="submit" class="submit-btn">Create Account</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('loginModal')">&times;</span>
+            <div class="modal-header">
+                <h2>Login</h2>
+                <p>Welcome back to CryptoPredict</p>
+            </div>
+            <form id="loginForm" class="auth-form">
+                <div class="form-group">
+                    <label for="login-username">Username</label>
+                    <input type="text" id="login-username" name="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" name="password" required>
+                </div>
+                <button type="submit" class="submit-btn">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+

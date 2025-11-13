@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - CryptoPredict</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Animated Background -->
+        <div class="crypto-background">
+            <div class="crypto-coin" style="--delay: 0s; --duration: 20s; --x: 10%;">₿</div>
+            <div class="crypto-coin" style="--delay: 2s; --duration: 25s; --x: 30%;">Ξ</div>
+            <div class="crypto-coin" style="--delay: 4s; --duration: 18s; --x: 50%;">BNB</div>
+            <div class="crypto-coin" style="--delay: 1s; --duration: 22s; --x: 70%;">XRP</div>
+            <div class="crypto-coin" style="--delay: 3s; --duration: 24s; --x: 90%;">ADA</div>
+            <div class="crypto-coin" style="--delay: 5s; --duration: 19s; --x: 20%;">SOL</div>
+            <div class="crypto-coin" style="--delay: 2.5s; --duration: 21s; --x: 60%;">DOT</div>
+            <div class="crypto-coin" style="--delay: 4.5s; --duration: 23s; --x: 80%;">DOGE</div>
+        </div>
+
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="logo">
+                <span class="logo-icon">₿</span>
+                <span class="logo-text">CryptoPredict</span>
+            </div>
+            <nav class="dashboard-nav">
+                <a href="#" class="nav-link" onclick="showPredictions()">Live Predictions</a>
+                <a href="#" class="nav-link" onclick="logout()">Logout</a>
+                <span class="user-info" id="userInfo"></span>
+            </nav>
+        </header>
+
+        <!-- Main Dashboard Content -->
+        <main class="dashboard-main">
+            <div class="dashboard-title">
+                <h1>Cryptocurrency Dashboard</h1>
+                <p>Real-time prices and market data</p>
+            </div>
+
+            <!-- Top 10 Crypto Section -->
+            <section class="top-crypto-section">
+                <h2 class="section-title">Top 10 Cryptocurrencies</h2>
+                <div class="crypto-table-container">
+                    <table class="crypto-table">
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Coin</th>
+                                <th>Price (USD)</th>
+                                <th>24h Change</th>
+                                <th>Market Cap</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="topCryptoTable">
+                            <!-- Data will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Additional Coins Dropdown -->
+            <section class="additional-coins-section">
+                <h2 class="section-title">Additional Cryptocurrencies</h2>
+                <div class="dropdown-container">
+                    <select id="additionalCoins" class="coin-dropdown" onchange="showCoinDetails(this.value)">
+                        <option value="">Select a coin to view details</option>
+                    </select>
+                </div>
+                <div id="coinDetails" class="coin-details-panel">
+                    <!-- Coin details will be shown here -->
+                </div>
+            </section>
+
+            <!-- Coin History Section -->
+            <section class="coin-history-section" id="coinHistorySection" style="display: none;">
+                <h2 class="section-title">Price History</h2>
+                <div class="history-chart-container">
+                    <canvas id="historyChart"></canvas>
+                </div>
+                <div class="history-table-container">
+                    <table class="history-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Open</th>
+                                <th>High</th>
+                                <th>Low</th>
+                                <th>Close</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyTableBody">
+                            <!-- History data will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>
+

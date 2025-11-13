@@ -1,0 +1,50 @@
+===========================================
+GITHUB PUSH COMMANDS FOR geeresh4
+===========================================
+
+REPOSITORY NAME: cryptopredict
+REPOSITORY URL: https://github.com/geeresh4/cryptopredict
+
+===========================================
+STEP 1: Create Repository on GitHub
+===========================================
+1. Go to: https://github.com/new
+2. Repository name: cryptopredict
+3. Description: Cryptocurrency Prediction Platform
+4. Make it PUBLIC
+5. DO NOT check "Initialize with README"
+6. Click "Create repository"
+
+===========================================
+STEP 2: Run These Commands (Copy One by One)
+===========================================
+
+# Initialize git
+git init
+
+# Add all files
+git add .
+
+# Commit
+git commit -m "Initial commit - CryptoPredict ready for deployment"
+
+# Set main branch
+git branch -M main
+
+# Add remote (your GitHub repo)
+git remote add origin https://github.com/geeresh4/cryptopredict.git
+
+# Push to GitHub
+git push -u origin main
+
+===========================================
+NOTE: You'll need GitHub Personal Access Token
+===========================================
+If asked for password, use a Personal Access Token:
+1. Go to: https://github.com/settings/tokens
+2. Generate new token (classic)
+3. Check "repo" scope
+4. Copy token and use as password
+
+===========================================
+
